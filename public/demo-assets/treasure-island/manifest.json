@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "treasure-island",
+  "title": "Treasure Island",
+  "subtitle": "Illustrated Collector Edition",
+  "author": "Robert Louis Stevenson",
+  "source": {
+    "file": "treasure_island_full.pdf",
+    "pdfPageCount": 184,
+    "layout": "single",
+    "rawWidthMm": 160.19,
+    "rawHeightMm": 232.16,
+    "cropSource": "mediabox",
+    "bleedMm": 0.0,
+    "exportedPageCount": 184
+  },
+  "print": {
+    "widthMm": 160.19,
+    "heightMm": 232.16,
+    "pageCount": 184,
+    "binding": "casebound",
+    "spineShape": "flat",
+    "paper": "cream-90",
+    "headbands": true
+  },
+  "cover": {
+    "finish": "cloth",
+    "front": "cover-front.webp",
+    "spine": "cover-spine.webp",
+    "back": "cover-back.webp",
+    "baseColor": "#142333",
+    "textColor": "#FAF4E8",
+    "accentColor": "#D4A966"
+  },
+  "pages": {
+    "mode": "full",
+    "pageWidthPx": 740,
+    "redactedStyle": "editorial-card",
+    "foreEdgeMarkers": false,
+    "hiResWidthPx": 1200,
+    "pageUrlTemplate": "pages/p{page:3}.webp",
+    "hiResPageUrlTemplate": "hi/p{page:3}.webp"
+  }
+}

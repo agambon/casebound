@@ -202,27 +202,27 @@ Full-book manifests stay under `1 KB` by using zero-padded URL templates:
 ```json
 {
   "version": 1,
-  "id": "kunstformen-specimen",
-  "title": "Kunstformen der Natur",
-  "subtitle": "Selected Studies in Natural Symmetry",
-  "author": "Ernst Haeckel",
+  "id": "treasure-island",
+  "title": "Treasure Island",
+  "subtitle": "Illustrated Collector Edition",
+  "author": "Robert Louis Stevenson",
   "source": {
-    "file": "kunstformen_specimen_24pp.pdf",
-    "pdfPageCount": 24,
+    "file": "treasure_island_full.pdf",
+    "pdfPageCount": 184,
     "layout": "single",
-    "rawWidthMm": 180.26,
-    "rawHeightMm": 240.28,
+    "rawWidthMm": 160.19,
+    "rawHeightMm": 232.16,
     "cropSource": "mediabox",
     "bleedMm": 0.0,
-    "exportedPageCount": 24
+    "exportedPageCount": 184
   },
   "print": {
-    "widthMm": 180.26,
-    "heightMm": 240.28,
-    "pageCount": 24,
+    "widthMm": 160.19,
+    "heightMm": 232.16,
+    "pageCount": 184,
     "binding": "casebound",
     "spineShape": "flat",
-    "paper": "coated-130",
+    "paper": "cream-90",
     "headbands": true
   },
   "cover": {
@@ -230,9 +230,9 @@ Full-book manifests stay under `1 KB` by using zero-padded URL templates:
     "front": "cover-front.webp",
     "spine": "cover-spine.webp",
     "back": "cover-back.webp",
-    "baseColor": "#142933",
-    "textColor": "#FAF6EC",
-    "accentColor": "#C86D4B"
+    "baseColor": "#142333",
+    "textColor": "#FAF4E8",
+    "accentColor": "#D4A966"
   },
   "pages": {
     "mode": "full",

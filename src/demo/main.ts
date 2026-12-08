@@ -22,32 +22,34 @@ import {
 } from '../lib';
 import { createPdfPageSource, type PdfBookSource } from '../lib/pdf-source';
 
-const SPECIMEN_MANIFEST_URL = './demo-assets/specimen/manifest.json';
+const SPECIMEN_MANIFEST_URL = './demo-assets/treasure-island/manifest.json';
 
 const SPECIMEN_DEFAULT_RANGES: PageRange[] = [
-  { start: 1, end: 4, label: 'Front matter & Contents', folio: 'pp. 1 to 4' },
-  { start: 6, end: 7, label: 'Discomedusae', folio: 'pp. 6 to 7' },
-  { start: 12, end: 13, label: 'Ammonitida', folio: 'pp. 12 to 13' },
-  { start: 18, end: 19, label: 'Filicinae', folio: 'pp. 18 to 19' },
+  { start: 2, end: 3, label: '1883 Map & Title', folio: 'pp. 2 to 3' },
+  { start: 8, end: 9, label: 'Billy Bones', folio: 'pp. 8 to 9' },
+  { start: 48, end: 49, label: 'Spy-Glass', folio: 'pp. 48 to 49' },
+  { start: 82, end: 83, label: 'Ben Gunn', folio: 'pp. 82 to 83' },
+  { start: 134, end: 135, label: 'Israel Hands', folio: 'pp. 134 to 135' },
+  { start: 174, end: 175, label: 'Treasure Cave', folio: 'pp. 174 to 175' },
 ];
 
 const SPECIMEN_COVER = {
-  front: './demo-assets/specimen/cover-front.webp',
-  spine: './demo-assets/specimen/cover-spine.webp',
-  back: './demo-assets/specimen/cover-back.webp',
-  baseColor: '#142933',
-  textColor: '#FAF6EC',
-  accentColor: '#C86D4B',
+  front: './demo-assets/treasure-island/cover-front.webp',
+  spine: './demo-assets/treasure-island/cover-spine.webp',
+  back: './demo-assets/treasure-island/cover-back.webp',
+  baseColor: '#142333',
+  textColor: '#FAF4E8',
+  accentColor: '#D4A966',
   finish: 'cloth' as CoverFinish,
 };
 
 const SPECIMEN_FULL_JUMPS: JumpPreset[] = [
-  { label: 'Contents', page: 4, group: 'Highlights' },
-  { label: 'Discomedusae', page: 6, primary: true, group: 'Highlights' },
-  { label: 'Ammonitida', page: 12, group: 'Highlights' },
-  { label: 'Actiniae', page: 14, group: 'Highlights' },
-  { label: 'Filicinae', page: 18, group: 'Highlights' },
-  { label: 'Trochilidae', page: 20, group: 'Highlights' },
+  { label: 'Map', page: 2, group: 'Highlights' },
+  { label: 'Billy Bones', page: 8, primary: true, group: 'Highlights' },
+  { label: 'Spy-Glass', page: 48, group: 'Highlights' },
+  { label: 'Ben Gunn', page: 82, group: 'Highlights' },
+  { label: 'Israel Hands', page: 134, group: 'Highlights' },
+  { label: 'Treasure Cave', page: 174, group: 'Highlights' },
 ];
 
 const GATED_SPREAD_MAP: Array<{
@@ -58,46 +60,46 @@ const GATED_SPREAD_MAP: Array<{
   srcHiRight: string;
 }> = [
   {
-    range: { start: 6, end: 7, label: 'Discomedusae', folio: 'pp. 6 to 7' },
-    srcLeft: './demo-assets/specimen/pages/p006.webp',
-    srcRight: './demo-assets/specimen/pages/p007.webp',
-    srcHiLeft: './demo-assets/specimen/hi/p006.webp',
-    srcHiRight: './demo-assets/specimen/hi/p007.webp',
+    range: { start: 2, end: 3, label: 'Map', folio: 'pp. 2 to 3' },
+    srcLeft: './demo-assets/treasure-island/pages/p002.webp',
+    srcRight: './demo-assets/treasure-island/pages/p003.webp',
+    srcHiLeft: './demo-assets/treasure-island/hi/p002.webp',
+    srcHiRight: './demo-assets/treasure-island/hi/p003.webp',
   },
   {
-    range: { start: 44, end: 45, label: 'Phaeodaria', folio: 'pp. 44 to 45' },
-    srcLeft: './demo-assets/specimen/pages/p008.webp',
-    srcRight: './demo-assets/specimen/pages/p009.webp',
-    srcHiLeft: './demo-assets/specimen/hi/p008.webp',
-    srcHiRight: './demo-assets/specimen/hi/p009.webp',
+    range: { start: 8, end: 9, label: 'Billy Bones', folio: 'pp. 8 to 9' },
+    srcLeft: './demo-assets/treasure-island/pages/p008.webp',
+    srcRight: './demo-assets/treasure-island/pages/p009.webp',
+    srcHiLeft: './demo-assets/treasure-island/hi/p008.webp',
+    srcHiRight: './demo-assets/treasure-island/hi/p009.webp',
   },
   {
-    range: { start: 112, end: 113, label: 'Ammonitida', folio: 'pp. 112 to 113' },
-    srcLeft: './demo-assets/specimen/pages/p012.webp',
-    srcRight: './demo-assets/specimen/pages/p013.webp',
-    srcHiLeft: './demo-assets/specimen/hi/p012.webp',
-    srcHiRight: './demo-assets/specimen/hi/p013.webp',
+    range: { start: 48, end: 49, label: 'Spy-Glass', folio: 'pp. 48 to 49' },
+    srcLeft: './demo-assets/treasure-island/pages/p048.webp',
+    srcRight: './demo-assets/treasure-island/pages/p049.webp',
+    srcHiLeft: './demo-assets/treasure-island/hi/p048.webp',
+    srcHiRight: './demo-assets/treasure-island/hi/p049.webp',
   },
   {
-    range: { start: 186, end: 187, label: 'Actiniae', folio: 'pp. 186 to 187' },
-    srcLeft: './demo-assets/specimen/pages/p014.webp',
-    srcRight: './demo-assets/specimen/pages/p015.webp',
-    srcHiLeft: './demo-assets/specimen/hi/p014.webp',
-    srcHiRight: './demo-assets/specimen/hi/p015.webp',
+    range: { start: 82, end: 83, label: 'Ben Gunn', folio: 'pp. 82 to 83' },
+    srcLeft: './demo-assets/treasure-island/pages/p082.webp',
+    srcRight: './demo-assets/treasure-island/pages/p083.webp',
+    srcHiLeft: './demo-assets/treasure-island/hi/p082.webp',
+    srcHiRight: './demo-assets/treasure-island/hi/p083.webp',
   },
   {
-    range: { start: 248, end: 249, label: 'Filicinae', folio: 'pp. 248 to 249' },
-    srcLeft: './demo-assets/specimen/pages/p018.webp',
-    srcRight: './demo-assets/specimen/pages/p019.webp',
-    srcHiLeft: './demo-assets/specimen/hi/p018.webp',
-    srcHiRight: './demo-assets/specimen/hi/p019.webp',
+    range: { start: 134, end: 135, label: 'Israel Hands', folio: 'pp. 134 to 135' },
+    srcLeft: './demo-assets/treasure-island/pages/p134.webp',
+    srcRight: './demo-assets/treasure-island/pages/p135.webp',
+    srcHiLeft: './demo-assets/treasure-island/hi/p134.webp',
+    srcHiRight: './demo-assets/treasure-island/hi/p135.webp',
   },
   {
-    range: { start: 296, end: 297, label: 'Trochilidae', folio: 'pp. 296 to 297' },
-    srcLeft: './demo-assets/specimen/pages/p020.webp',
-    srcRight: './demo-assets/specimen/pages/p021.webp',
-    srcHiLeft: './demo-assets/specimen/hi/p020.webp',
-    srcHiRight: './demo-assets/specimen/hi/p021.webp',
+    range: { start: 174, end: 175, label: 'Treasure Cave', folio: 'pp. 174 to 175' },
+    srcLeft: './demo-assets/treasure-island/pages/p174.webp',
+    srcRight: './demo-assets/treasure-island/pages/p175.webp',
+    srcHiLeft: './demo-assets/treasure-island/hi/p174.webp',
+    srcHiRight: './demo-assets/treasure-island/hi/p175.webp',
   },
 ];
 
@@ -138,17 +140,17 @@ function buildTheme(mode: ThemeMode): BookConfig['theme'] {
 
 function makeBootShellConfig(): BookConfig {
   return {
-    id: 'kunstformen-specimen',
-    title: 'Kunstformen der Natur',
-    subtitle: 'Selected Studies in Natural Symmetry',
-    author: 'Ernst Haeckel',
+    id: 'treasure-island',
+    title: 'Treasure Island',
+    subtitle: 'Illustrated Collector Edition',
+    author: 'Robert Louis Stevenson',
     print: {
-      widthMm: 180.26,
-      heightMm: 240.28,
-      pageCount: 24,
+      widthMm: 160.19,
+      heightMm: 232.16,
+      pageCount: 184,
       binding: 'casebound',
       spineShape: 'flat',
-      paper: 'coated-130',
+      paper: 'cream-90',
       headbands: true,
     },
     cover: { ...SPECIMEN_COVER },
@@ -181,23 +183,23 @@ function makeGatedHardcoverConfig(): BookConfig {
     jumps.push({
       label: item.range.label ?? `p. ${item.range.start}`,
       page: item.range.start,
-      primary: item.range.start === 6,
+      primary: item.range.start === 8,
       group: 'Sample spreads',
     });
   }
 
   return {
-    id: 'kunstformen-gated-320',
-    title: 'Kunstformen der Natur',
-    subtitle: 'Complete 320-page hardcover preview',
-    author: 'Ernst Haeckel',
+    id: 'treasure-island-gated',
+    title: 'Treasure Island',
+    subtitle: 'Curated 12-page sample inside the 184-page edition',
+    author: 'Robert Louis Stevenson',
     print: {
-      widthMm: 180,
-      heightMm: 240,
-      pageCount: 320,
+      widthMm: 160.19,
+      heightMm: 232.16,
+      pageCount: 184,
       binding: 'casebound',
       spineShape: 'flat',
-      paper: 'coated-130',
+      paper: 'cream-90',
       headbands: true,
     },
     cover: { ...SPECIMEN_COVER },
@@ -486,13 +488,13 @@ function syncInspectorInputs(): void {
   } else if (activePresetId === 'gated-320') {
     sourceBadge.textContent = 'Gated Pack';
     sourceBadge.classList.add('is-sparse');
-    sourceName.textContent = '12 sample pages across a 320-page physical volume';
+    sourceName.textContent = '12 sample pages across the 184-page novel';
     sourceHint.textContent =
-      'Demonstrates honest thick-volume spine math, fore-edge range markers, and interleaf gaps.';
+      'Demonstrates honest full-book spine math, fore-edge range markers, and interleaf gaps.';
     groupBleed.hidden = true;
   } else if (activeManifest) {
     const mp = activeManifest.pages;
-    const baseW = mp.pageWidthPx ?? 820;
+    const baseW = mp.pageWidthPx ?? 740;
     const hiW = mp.hiResWidthPx ?? baseW;
     sourceBadge.textContent = 'WebP Full';
     sourceBadge.classList.add('is-live');
@@ -885,7 +887,7 @@ function buildHtmlSnippet(): string {
   const c = portableCover(currentConfig.cover);
   const attrs: string[] = [];
   if (activePresetId === 'specimen-full') {
-    attrs.push('src="/books/kunstformen/manifest.json"');
+    attrs.push('src="/books/treasure-island/manifest.json"');
   } else {
     attrs.push(`title="${currentConfig.title.replace(/"/g, '&quot;')}"`);
     if (currentConfig.author)
@@ -925,7 +927,7 @@ function buildJsSnippet(): string {
         : {}),
       ...(stageTheme === 'dark' ? { theme: { mode: 'dark' as const } } : {}),
     };
-    return `import { createBook, loadBookManifest } from 'casebound';\n\nconst { config } = await loadBookManifest('/books/kunstformen/manifest.json', ${JSON.stringify(overrides, null, 2)});\n\nconst book = createBook(document.getElementById('book'), config);`;
+    return `import { createBook, loadBookManifest } from 'casebound';\n\nconst { config } = await loadBookManifest('/books/treasure-island/manifest.json', ${JSON.stringify(overrides, null, 2)});\n\nconst book = createBook(document.getElementById('book'), config);`;
   }
 
   const serializable = {

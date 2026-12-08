@@ -42,14 +42,14 @@ Choose the integration path that fits your site. Paths 1 and 2 require zero Pyth
 <script type="module" src="https://esm.sh/casebound@0.1.0/element?deps=three@0.187.0"></script>
 
 <casebound-book
-  title="Kunstformen der Natur"
-  author="Ernst Haeckel"
+  title="Treasure Island"
+  author="Robert Louis Stevenson"
   front="/images/cover-front.webp"
   spine="/images/cover-spine.webp"
   back="/images/cover-back.webp"
-  pages="240"
-  width-mm="180"
-  height-mm="240"
+  pages="184"
+  width-mm="160"
+  height-mm="232"
   binding="casebound"
   finish="cloth"
   theme="light"
@@ -62,7 +62,7 @@ Choose the integration path that fits your site. Paths 1 and 2 require zero Pyth
 <script type="module" src="https://esm.sh/casebound@0.1.0/element?deps=three@0.187.0"></script>
 
 <casebound-book
-  src="/books/kunstformen/manifest.json"
+  src="/books/treasure-island/manifest.json"
   binding="casebound"
   finish="cloth"
   theme="dark"
@@ -99,31 +99,31 @@ npm install -D @types/three
 import { createBook } from 'casebound';
 
 const book = createBook(document.getElementById('book')!, {
-  title: 'Kunstformen der Natur',
-  author: 'Ernst Haeckel',
+  title: 'Treasure Island',
+  author: 'Robert Louis Stevenson',
   print: {
-    widthMm: 180,
-    heightMm: 240,
-    pageCount: 24,
+    widthMm: 160,
+    heightMm: 232,
+    pageCount: 184,
     binding: 'casebound',
-    paper: 'coated-130',
+    paper: 'cream-90',
   },
   cover: {
-    front: '/books/kunstformen/cover-front.webp',
-    spine: '/books/kunstformen/cover-spine.webp',
-    back: '/books/kunstformen/cover-back.webp',
+    front: '/books/treasure-island/cover-front.webp',
+    spine: '/books/treasure-island/cover-spine.webp',
+    back: '/books/treasure-island/cover-back.webp',
     finish: 'cloth',
   },
   pages: {
     mode: 'full',
-    pageUrlTemplate: '/books/kunstformen/pages/p{page:3}.webp',
-    hiResPageUrlTemplate: '/books/kunstformen/hi/p{page:3}.webp',
+    pageUrlTemplate: '/books/treasure-island/pages/p{page:3}.webp',
+    hiResPageUrlTemplate: '/books/treasure-island/hi/p{page:3}.webp',
   },
   theme: { mode: 'light' },
 });
 
 // Imperative control
-book.open(6);
+book.open(8);
 book.next();
 book.openLightbox();
 book.dispose();
@@ -136,7 +136,7 @@ You can also pass `pages.spreads` (combined two-page spread images sliced automa
 ```ts
 import { createBook, loadBookManifest } from 'casebound';
 
-const { config } = await loadBookManifest('/books/kunstformen/manifest.json', {
+const { config } = await loadBookManifest('/books/treasure-island/manifest.json', {
   theme: { mode: 'dark' },
 });
 
@@ -317,7 +317,7 @@ Custom tokens can be overridden via `theme` properties (`accentColor`, `uiSurfac
 
 ## Local Development & Interactive Playground
 
-The repository ships with a standalone Vite playground featuring Ernst Haeckel's public-domain *Kunstformen der Natur* (1899 to 1904) specimen book, a 320-page gated hardcover preset, a paperback cover preset, local PDF drop support, light/dark stage toggling, and copy-ready HTML/JS/JSON embed snippets.
+The repository ships with a standalone Vite playground featuring an unabridged, 184-page public-domain edition of Robert Louis Stevenson's *Treasure Island* (1883) illustrated with fourteen 1911 N. C. Wyeth oil paintings and the 1883 chart, alongside a gated-range preview preset, a procedural paperback cover preset, local PDF drop support, light/dark stage toggling, and copy-ready HTML/JS/JSON embed snippets.
 
 ```bash
 npm install

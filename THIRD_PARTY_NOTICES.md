@@ -17,6 +17,7 @@
 
 The bundled npm package (`dist/`) excludes `public/demo-assets/`. Within this repository's interactive demo playground:
 
-- **Illustrations:** Ten public-domain scientific lithographs from Ernst Haeckel, *Kunstformen der Natur* (Bibliographisches Institut, Leipzig and Vienna, 1899 to 1904; Ernst Haeckel, 1834 to 1919), sourced from Wikimedia Commons (`Haeckel_Discomedusae_8.jpg`, `Haeckel_Phaeodaria_61.jpg`, `Haeckel_Siphonophorae_59.jpg`, `Haeckel_Ammonitida.jpg`, `Haeckel_Actiniae.jpg`, `Haeckel_Hexacoralla_69.jpg`, `Haeckel_Filicinae_92.jpg`, `Haeckel_Trochilidae.jpg`, `Haeckel_Muscinae.jpg`, `Haeckel_Stephoidea.jpg`). Public domain worldwide.
+- **Text:** Unabridged English text of *Treasure Island* by Robert Louis Stevenson (1883; 1850 to 1894), public domain worldwide, sourced from Project Gutenberg eBook #120 (`https://www.gutenberg.org/ebooks/120`).
+- **Illustrations:** Fourteen public-domain oil paintings by Newell Convers Wyeth (1882 to 1945) for the 1911 Charles Scribner's Sons edition of *Treasure Island* plus the 1883 first-edition island chart, sourced from Wikimedia Commons (`Treasure Island-Scribner's-1911.jpg`, `Treasure Island map.jpg`, `TI-billy.jpg`, `TI-BlackDog.jpg`, `TI-BlackSpot.jpg`, `TI-blindpew.jpg`, `TI-JimHawkins.jpg`, `NC Wyeth - Jim Hawkins, Long John Silver and his Parrot.jpg`, `TI-PreparingFormutiny.jpg`, `TI-Gunn.jpg`, `TI-Smollett (restored).jpg`, `TI-stockade.jpg`, `One More Step, Mr. Hands.jpg`, `TI-parrot.jpg`, `TI-treasure.jpg`). Public domain worldwide.
 - **Besley** (`besley-latin.woff2`): SIL Open Font License 1.1 (Owen Earl / indestructible type*).
 - **Source Serif 4** (`source-serif-4-latin.woff2`): SIL Open Font License 1.1 (Frank Griesshammer / Adobe).
