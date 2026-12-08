@@ -1,0 +1,18 @@
+name: Feature request
+description: Propose a new binding, API option, or pipeline improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case
+      description: What are you building and what limitation did you hit?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or behavior
+      description: Sketch how you would expect to configure or call it.
+    validations:
+      required: true

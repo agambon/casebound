@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "kunstformen-specimen",
+  "title": "Kunstformen der Natur",
+  "subtitle": "Selected Studies in Natural Symmetry",
+  "author": "Ernst Haeckel",
+  "source": {
+    "file": "kunstformen_specimen_24pp.pdf",
+    "pdfPageCount": 24,
+    "layout": "single",
+    "rawWidthMm": 180.26,
+    "rawHeightMm": 240.28,
+    "cropSource": "mediabox",
+    "bleedMm": 0.0,
+    "exportedPageCount": 24
+  },
+  "print": {
+    "widthMm": 180.26,
+    "heightMm": 240.28,
+    "pageCount": 24,
+    "binding": "casebound",
+    "spineShape": "flat",
+    "paper": "coated-130",
+    "headbands": true
+  },
+  "cover": {
+    "finish": "cloth",
+    "front": "cover-front.webp",
+    "spine": "cover-spine.webp",
+    "back": "cover-back.webp",
+    "baseColor": "#142933",
+    "textColor": "#FAF6EC",
+    "accentColor": "#C86D4B"
+  },
+  "pages": {
+    "mode": "full",
+    "pageWidthPx": 820,
+    "redactedStyle": "editorial-card",
+    "foreEdgeMarkers": false,
+    "hiResWidthPx": 1440,
+    "pageUrlTemplate": "pages/p{page:3}.webp",
+    "hiResPageUrlTemplate": "hi/p{page:3}.webp"
+  }
+}

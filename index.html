@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casebound | Interactive 3D Physical Book Component</title>
+    <meta
+      name="description"
+      content="Framework-agnostic 3D interactive book component built with vanilla Three.js and TypeScript: real print and binding math, curved open spreads, gated previews, and live 3D reading zoom."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%23142933'/%3E%3Crect x='8' y='3' width='2.5' height='26' fill='%23C86D4B'/%3E%3Crect x='13' y='9' width='10' height='12' rx='1' fill='%23FAF7F0'/%3E%3C/svg%3E"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://agambon.github.io/casebound/" />
+    <meta property="og:title" content="Casebound: Physical 3D Book Component for the Web" />
+    <meta
+      property="og:description"
+      content="Vanilla Three.js and TypeScript book component with real millimeter binding math, curved open spreads, gated previews, and progressive 3D reading zoom."
+    />
+    <meta property="og:image" content="https://agambon.github.io/casebound/og-preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Casebound: Physical 3D Book Component for the Web" />
+    <meta
+      name="twitter:description"
+      content="Vanilla Three.js and TypeScript book component with real millimeter binding math, curved open spreads, gated previews, and progressive 3D reading zoom."
+    />
+    <meta name="twitter:image" content="https://agambon.github.io/casebound/og-preview.jpg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <h1 class="brand-title">Casebound</h1>
+          <span class="brand-sub">Physical 3D book component for the web</span>
+        </div>
+
+        <nav class="preset-bar" aria-label="Book presets" id="preset-bar">
+          <button type="button" class="preset-btn is-active" data-preset="specimen-full">
+            Kunstformen (24 pp)
+          </button>
+          <button type="button" class="preset-btn" data-preset="gated-320">
+            Gated Hardcover (320 pp)
+          </button>
+          <button type="button" class="preset-btn" data-preset="paperback-cover">
+            Paperback (Cover)
+          </button>
+          <button type="button" class="preset-btn is-upload" id="btn-header-pdf">
+            + Open PDF
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="btn-toggle-theme"
+            aria-pressed="false"
+            title="Switch between light and dark stage themes"
+          >
+            Dark stage
+          </button>
+          <button
+            type="button"
+            class="inspector-toggle"
+            id="btn-toggle-inspector"
+            aria-expanded="true"
+            aria-controls="inspector-panel"
+          >
+            Specs &amp; Config
+          </button>
+          <a
+            class="repo-link"
+            href="https://github.com/agambon/casebound"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View Casebound on GitHub"
+            title="View source on GitHub"
+          >
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+              />
+            </svg>
+            <span class="repo-link-label">GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <input
+      type="file"
+      id="input-pdf-file"
+      accept=".pdf,application/pdf"
+      hidden
+      aria-label="Choose a local book PDF file"
+    />
+
+    <main class="workspace" id="workspace">
+      <section class="stage-card" id="stage-dropzone" aria-label="Interactive 3D book preview">
+        <div class="drop-overlay" id="drop-overlay" hidden>
+          <div class="drop-overlay-box">
+            <strong>Drop PDF to build 3D book</strong>
+            <span>Page count and trim size are read directly from the file. Streams locally without uploading.</span>
+          </div>
+        </div>
+        <div id="book-mount" class="book-mount"></div>
+      </section>
+
+      <aside class="inspector" id="inspector-panel" aria-label="Live book configuration">
+        <div class="inspector-head">
+          <h2>Print &amp; Range Config</h2>
+          <button type="button" class="small-btn" id="btn-reset">Reset</button>
+        </div>
+
+        <dl class="readout-grid" id="readout-grid">
+          <div>
+            <dt>Page count</dt>
+            <dd id="ro-total">24 pp</dd>
+          </div>
+          <div>
+            <dt>Trim size</dt>
+            <dd id="ro-trim">180 x 240 mm</dd>
+          </div>
+          <div>
+            <dt>Spine width</dt>
+            <dd id="ro-spine">7.5 mm</dd>
+          </div>
+          <div>
+            <dt>Live pages</dt>
+            <dd id="ro-pages">24 / 24</dd>
+          </div>
+        </dl>
+
+        <div class="source-card" id="source-card">
+          <div class="ctrl-label-row">
+            <span class="ctrl-label">Page source</span>
+            <span class="source-badge" id="source-badge">Loading</span>
+          </div>
+          <p class="source-name" id="source-name">Loading specimen manifest...</p>
+          <div class="source-controls">
+            <button type="button" class="small-btn is-accent" id="btn-choose-pdf">Choose PDF</button>
+            <label class="bleed-field" id="group-bleed" hidden>
+              <span>Bleed trim (mm)</span>
+              <input
+                type="number"
+                id="num-bleed"
+                class="ctrl-input bleed-input"
+                min="0"
+                max="15"
+                step="0.5"
+                value="0"
+              />
+            </label>
+          </div>
+          <p class="ctrl-hint" id="source-hint">
+            Page count always matches the supplied manifest or PDF file.
+          </p>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="sel-mode">Content visibility</label>
+          <select id="sel-mode" class="ctrl-input">
+            <option value="full" id="opt-mode-full">Full book (every page)</option>
+            <option value="ranges">Defined ranges (sample preview)</option>
+          </select>
+          <p class="ctrl-hint" id="mode-hint"></p>
+        </div>
+
+        <div class="ctrl-group" id="group-range-spec" hidden>
+          <label class="ctrl-label" for="txt-ranges">Visible page ranges</label>
+          <div class="inline-field">
+            <input
+              type="text"
+              id="txt-ranges"
+              class="ctrl-input"
+              placeholder="e.g. 1-4, 6-7, 12-13"
+              spellcheck="false"
+            />
+            <button type="button" class="small-btn" id="btn-apply-ranges">Apply</button>
+          </div>
+          <p class="ctrl-hint" id="range-spec-hint">
+            Physical spine thickness stays intact while omitted gaps show interleaf sheets.
+          </p>
+        </div>
+
+        <div class="ctrl-group" id="group-redacted" hidden>
+          <label class="ctrl-label" for="sel-redacted">Omitted range treatment</label>
+          <select id="sel-redacted" class="ctrl-input">
+            <option value="editorial-card">Editorial galley interleaf</option>
+            <option value="ghost-lines">Ghosted layout lines</option>
+            <option value="redacted-bars">Archival redacted bars</option>
+            <option value="skip">Skip gaps (sheaf flutter)</option>
+          </select>
+        </div>
+
+        <label class="ctrl-check" id="group-markers" hidden>
+          <input type="checkbox" id="chk-markers" checked />
+          <span>Show fore-edge range markers on paper block</span>
+        </label>
+
+        <hr class="ctrl-divider" />
+
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="sel-binding">Binding type</label>
+          <select id="sel-binding" class="ctrl-input">
+            <option value="casebound">Casebound hardcover</option>
+            <option value="paperback">Trade paperback (flush)</option>
+            <option value="layflat">Layflat board book</option>
+            <option value="saddle-stitch">Saddle-stitch booklet</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row-2">
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="sel-spine-shape">Spine profile</label>
+            <select id="sel-spine-shape" class="ctrl-input">
+              <option value="flat">Flat back</option>
+              <option value="rounded">Rounded back</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="sel-finish">Cover finish</label>
+            <select id="sel-finish" class="ctrl-input">
+              <option value="cloth">Linen cloth</option>
+              <option value="matte">Matte laminate</option>
+              <option value="satin">Satin</option>
+              <option value="gloss">Gloss</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="sel-paper">Paper stock</label>
+          <select id="sel-paper" class="ctrl-input">
+            <option value="coated-115">115 gsm matte coated (0.104 mm)</option>
+            <option value="coated-130">130 gsm silk coated (0.116 mm)</option>
+            <option value="coated-150">150 gsm art coated (0.132 mm)</option>
+            <option value="uncoated-80">80 gsm uncoated white (0.105 mm)</option>
+            <option value="uncoated-100">100 gsm uncoated white (0.128 mm)</option>
+            <option value="cream-90">90 gsm cream wove (0.124 mm)</option>
+            <option value="board-350">350 gsm layflat board (0.440 mm)</option>
+          </select>
+          <p class="ctrl-hint" id="spine-source-note"></p>
+        </div>
+
+        <hr class="ctrl-divider" />
+
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="num-goto">Open page number</label>
+          <div class="inline-field">
+            <input
+              type="number"
+              id="num-goto"
+              class="ctrl-input"
+              min="1"
+              max="24"
+              value="6"
+            />
+            <button type="button" class="small-btn" id="btn-goto">Go</button>
+            <button type="button" class="small-btn" id="btn-jump-gap" hidden>Gap</button>
+          </div>
+        </div>
+
+        <hr class="ctrl-divider" />
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">Copy embed snippet</span>
+          <div class="ctrl-actions">
+            <button type="button" class="small-btn" id="btn-copy-html">Copy HTML</button>
+            <button type="button" class="small-btn" id="btn-copy-js">Copy JS</button>
+            <button type="button" class="small-btn" id="btn-copy-json">Copy JSON</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/demo/main.ts"></script>
+  </body>
+</html>

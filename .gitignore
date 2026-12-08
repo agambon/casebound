@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-demo/
+.local-books/
+.vite/
+coverage/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example

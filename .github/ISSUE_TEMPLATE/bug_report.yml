@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a rendering, interaction, build, or pipeline issue
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: Describe the issue and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal BookConfig, HTML tag, or CLI command that triggers the issue.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, OS, Three.js version, bundler (Vite, Next.js, Astro, CDN, etc.).
+    validations:
+      required: true

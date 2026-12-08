@@ -1,0 +1,51 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck, lint, format check, and unit tests
+        run: |
+          npm run check
+          npm run format:check
+
+      - name: Build library and demo
+        run: npm run build
+
+      - name: Verify core bundle stays independent of optional pdfjs-dist peer and imports cleanly in Node SSR
+        run: |
+          node -e "const fs=require('node:fs'); for (const f of fs.readdirSync('dist')) { if (!f.endsWith('.js') || f === 'pdf.es.js') continue; const src=fs.readFileSync('dist/' + f, 'utf8'); if (src.includes('pdfjs-dist')) { console.error('Unexpected pdfjs-dist reference in ' + f); process.exit(1); } }"
+          node -e "import('./dist/casebound.es.js').then((m) => { if (typeof m.createBook !== 'function' || typeof m.resolveBookDimensions !== 'function') { console.error('Missing core exports in Node import'); process.exit(1); } })"
+          test -f dist/casebound.css
+          test -f dist/element.es.js
+          test -f dist/pdf.es.js
+          test -f dist/types/index.d.ts
+          npm pack --dry-run
+
+      - name: Setup Python and check optional pipeline scripts
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Python syntax
+        run: python -m py_compile scripts/prep_book.py scripts/publish_book.py
