@@ -17,7 +17,7 @@ export const SPECIMEN_DEFAULT_RANGES: PageRange[] = [
   { start: 8, end: 9, label: 'Billy Bones', folio: 'pp. 8 to 9' },
   { start: 48, end: 49, label: 'Spy-Glass', folio: 'pp. 48 to 49' },
   { start: 82, end: 83, label: 'Ben Gunn', folio: 'pp. 82 to 83' },
-  { start: 134, end: 135, label: 'Israel Hands', folio: 'pp. 134 to 135' },
+  { start: 162, end: 163, label: "Flint's Pointer", folio: 'pp. 162 to 163' },
   { start: 174, end: 175, label: 'Treasure Cave', folio: 'pp. 174 to 175' },
 ];
 
@@ -36,7 +36,7 @@ export const SPECIMEN_FULL_JUMPS: JumpPreset[] = [
   { label: 'Billy Bones', page: 8, primary: true, group: 'Highlights' },
   { label: 'Spy-Glass', page: 48, group: 'Highlights' },
   { label: 'Ben Gunn', page: 82, group: 'Highlights' },
-  { label: 'Israel Hands', page: 134, group: 'Highlights' },
+  { label: "Flint's Pointer", page: 162, group: 'Highlights' },
   { label: 'Treasure Cave', page: 174, group: 'Highlights' },
 ];
 
@@ -76,11 +76,11 @@ const GATED_SPREAD_MAP: Array<{
     srcHiRight: './demo-assets/treasure-island/hi/p083.webp',
   },
   {
-    range: { start: 134, end: 135, label: 'Israel Hands', folio: 'pp. 134 to 135' },
-    srcLeft: './demo-assets/treasure-island/pages/p134.webp',
-    srcRight: './demo-assets/treasure-island/pages/p135.webp',
-    srcHiLeft: './demo-assets/treasure-island/hi/p134.webp',
-    srcHiRight: './demo-assets/treasure-island/hi/p135.webp',
+    range: { start: 162, end: 163, label: "Flint's Pointer", folio: 'pp. 162 to 163' },
+    srcLeft: './demo-assets/treasure-island/pages/p162.webp',
+    srcRight: './demo-assets/treasure-island/pages/p163.webp',
+    srcHiLeft: './demo-assets/treasure-island/hi/p162.webp',
+    srcHiRight: './demo-assets/treasure-island/hi/p163.webp',
   },
   {
     range: { start: 174, end: 175, label: 'Treasure Cave', folio: 'pp. 174 to 175' },
