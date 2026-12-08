@@ -8,12 +8,13 @@ Real print and binding math, physically curved open spreads, full-book and gated
 
 <a href="https://agambon.github.io/casebound/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/preview-dark.webp" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/preview.webp" />
-    <img alt="Casebound showing a closed linen hardcover and an open curved illustrated spread" src="docs/assets/preview.webp" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/demo-dark.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/demo.gif" />
+    <img alt="Casebound 3D linen hardcover orbiting, opening to the 1883 Treasure Island map, riffling 120 pages to an illustrated spread, zooming to 135% to read, and closing" src="docs/assets/demo.gif" />
   </picture>
 </a>
 
+[![npm version](https://img.shields.io/npm/v/casebound.svg?color=1b2834)](https://www.npmjs.com/package/casebound)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1b2834.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6.svg)](tsconfig.json)
 [![Three.js](https://img.shields.io/badge/Three.js-peer%20%3E%3D0.165-111111.svg)](package.json)
