@@ -10,7 +10,7 @@ Real print and binding math, physically curved open spreads, full-book and gated
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/demo-dark.gif" />
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/demo.gif" />
-    <img alt="Casebound 3D linen hardcover orbiting, opening to the 1883 Treasure Island map, riffling 120 pages to an illustrated spread, zooming to 135% to read, and closing" src="docs/assets/demo.gif" />
+    <img alt="Casebound 3D linen hardcover orbiting, opening to the 1883 Treasure Island map, riffling 160 pages to an illustrated spread, zooming to 135% to read, and closing" src="docs/assets/demo.gif" />
   </picture>
 </a>
 
@@ -211,7 +211,7 @@ Measured from the production ESM build (`npm run build:lib`, decimal kB reported
 
 | Import Path | Purpose | Raw | Gzip |
 |---|---|---|---|
-| `casebound` | Core library (`createBook`, `BookScene`, `loadBookManifest`, `resolveBookDimensions`, `createRangeResolver`, `CaseboundBookElement`) | 165.4 kB | 42.9 kB |
+| `casebound` | Core library (`createBook`, `BookScene`, `loadBookManifest`, `resolveBookDimensions`, `createRangeResolver`, `CaseboundBookElement`) | 167.3 kB | 43.3 kB |
 | `casebound/element` | Side-effect entry that auto-registers `<casebound-book>` (shares core chunk) | +0.2 kB | +0.2 kB |
 | `casebound/pdf` | Optional `createPdfPageSource()` helper (dynamically imports `pdfjs-dist`) | 7.6 kB | 2.8 kB |
 | `casebound/styles.css` | Standalone widget stylesheet for strict-CSP sites (`skipStyleInjection: true`) | 18.3 kB | 3.8 kB |

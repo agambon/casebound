@@ -93,6 +93,7 @@ export class BookScene {
   };
 
   private rafId: number | null = null;
+  private precompileTimer: number | null = null;
   private lastTime = 0;
   private needsRender = true;
   private disposed = false;
@@ -364,6 +365,60 @@ export class BookScene {
       this.renderer.render(this.scene, this.camera);
     }
     this.onCoversReady?.();
+    this.scheduleShaderPrecompile();
+  }
+
+  private scheduleShaderPrecompile(): void {
+    // Pre-compile hidden interior & turning-sheet PBR shaders while idle so the first open/turn
+    // runs without a synchronous shader compilation hitch.
+    if (this.disposed || this.contextLost || typeof window === 'undefined') return;
+    if (this.precompileTimer !== null) window.clearTimeout(this.precompileTimer);
+    this.precompileTimer = window.setTimeout(() => {
+      this.precompileTimer = null;
+      this.precompileHiddenShaders();
+    }, 60);
+  }
+
+  private precompileHiddenShaders(): void {
+    if (this.disposed || this.contextLost || !this.rig) return;
+    const rig = this.rig;
+    const prevLeftBlock = rig.leftBlock.visible;
+    const prevRightPage = rig.rightPageMesh.visible;
+    const prevLeftPage = rig.leftPageMesh.visible;
+    const prevRightHi = rig.rightHiMesh.visible;
+    const prevLeftHi = rig.leftHiMesh.visible;
+    const prevLeftHiMap = rig.leftHiMat.map;
+    const prevRightHiMap = rig.rightHiMat.map;
+    const slot0 = rig.flipPool[0];
+    const prevFlipF = slot0?.frontMesh.visible ?? false;
+    const prevFlipB = slot0?.backMesh.visible ?? false;
+
+    const blank = this.cache.getBlankPaper();
+    rig.leftBlock.visible = true;
+    rig.rightPageMesh.visible = true;
+    rig.leftPageMesh.visible = true;
+    rig.rightHiMesh.visible = true;
+    rig.leftHiMesh.visible = true;
+    if (!rig.leftHiMat.map) rig.leftHiMat.map = blank;
+    if (!rig.rightHiMat.map) rig.rightHiMat.map = blank;
+    if (slot0) {
+      slot0.frontMesh.visible = true;
+      slot0.backMesh.visible = true;
+    }
+
+    this.renderer.compile(this.scene, this.camera);
+
+    rig.leftBlock.visible = prevLeftBlock;
+    rig.rightPageMesh.visible = prevRightPage;
+    rig.leftPageMesh.visible = prevLeftPage;
+    rig.rightHiMesh.visible = prevRightHi;
+    rig.leftHiMesh.visible = prevLeftHi;
+    rig.leftHiMat.map = prevLeftHiMap;
+    rig.rightHiMat.map = prevRightHiMap;
+    if (slot0) {
+      slot0.frontMesh.visible = prevFlipF;
+      slot0.backMesh.visible = prevFlipB;
+    }
   }
 
   private rebuildAssembly(): void {
@@ -592,6 +647,11 @@ export class BookScene {
         this.rig.leftPageMat.needsUpdate = true;
         this.rig.rightPageMat.map = rightTex;
         this.rig.rightPageMat.needsUpdate = true;
+        // Pre-upload textures onto the GPU while the book may still be closed so opening never stalls.
+        if (!this.contextLost) {
+          this.renderer.initTexture(leftTex);
+          this.renderer.initTexture(rightTex);
+        }
         this.hiRes.flushRetired();
         this.requestRender();
         if (this.readingZoom) {
@@ -600,8 +660,14 @@ export class BookScene {
       }
     }
 
-    // Quietly prefetch immediate neighbor spreads for smooth next/prev turns.
-    this.prefetchNeighbors(spread);
+    // Quietly prefetch immediate neighbor spreads once any open/close swing has settled.
+    if (Math.abs(this.openCurrent - this.openTarget) > 0.05 && typeof window !== 'undefined') {
+      window.setTimeout(() => {
+        if (!this.disposed && gen === this.loadGen) this.prefetchNeighbors(spread);
+      }, 550);
+    } else {
+      this.prefetchNeighbors(spread);
+    }
   }
 
   private isTextureInUse(tex: THREE.Texture): boolean {
@@ -633,13 +699,15 @@ export class BookScene {
     this.lastTime = now;
 
     const lambda = this.reducedMotion ? 80 : 7.8;
-    const camLambda = this.reducedMotion ? 80 : 8.5;
+    const openLambda = this.reducedMotion ? 80 : 4.8;
+    const isHingeMoving = Math.abs(this.openCurrent - this.openTarget) > 0.015;
+    const camLambda = this.reducedMotion ? 80 : isHingeMoving ? 5.6 : 8.5;
 
-    this.openCurrent = damp(this.openCurrent, this.openTarget, lambda, dt);
+    this.openCurrent = damp(this.openCurrent, this.openTarget, openLambda, dt);
     if (!this.flips.isWaveActive()) {
       this.progressCurrent = damp(this.progressCurrent, this.progressTarget, lambda * 0.9, dt);
     }
-    this.tiltCurrent = damp(this.tiltCurrent, this.tiltTarget, lambda * 0.85, dt);
+    this.tiltCurrent = damp(this.tiltCurrent, this.tiltTarget, openLambda * 1.05, dt);
     this.flattenCurrent = damp(this.flattenCurrent, this.flattenTarget, lambda * 1.15, dt);
 
     this.orbitCur.theta = damp(this.orbitCur.theta, this.orbitTgt.theta, camLambda, dt);
@@ -727,14 +795,17 @@ export class BookScene {
         }
       } else {
         const next = this.getPresetOrbit(this.currentView);
+        const isHingeMoving = Math.abs(this.openCurrent - this.openTarget) > 0.015;
         this.orbitTgt.radius = next.radius;
         this.orbitTgt.targetX = next.targetX;
         this.orbitTgt.targetY = next.targetY;
         this.orbitTgt.targetZ = next.targetZ;
-        this.orbitCur.radius = next.radius;
-        this.orbitCur.targetX = next.targetX;
-        this.orbitCur.targetY = next.targetY;
-        this.orbitCur.targetZ = next.targetZ;
+        if (!isHingeMoving) {
+          this.orbitCur.radius = next.radius;
+          this.orbitCur.targetX = next.targetX;
+          this.orbitCur.targetY = next.targetY;
+          this.orbitCur.targetZ = next.targetZ;
+        }
       }
     }
     // Paint synchronously inside ResizeObserver before browser composite so setSize() never flashes a cleared buffer.
@@ -995,6 +1066,7 @@ export class BookScene {
     this.applyBookKinematics();
     this.applyCameraPreset(this.currentView, false);
     void this.loadSpreadTextures(this.currentSpread);
+    this.scheduleShaderPrecompile();
     this.emitState();
     this.requestRender();
   }
@@ -1234,6 +1306,10 @@ export class BookScene {
     if (this.rafId !== null) {
       cancelAnimationFrame(this.rafId);
       this.rafId = null;
+    }
+    if (this.precompileTimer !== null) {
+      window.clearTimeout(this.precompileTimer);
+      this.precompileTimer = null;
     }
     this.unbindEvents();
     this.resizeObserver.disconnect();
