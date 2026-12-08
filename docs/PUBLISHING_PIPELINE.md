@@ -20,7 +20,7 @@ Source print PDF (stays local; never uploaded or committed)
         |  (Optional: python scripts/publish_book.py for incremental R2/S3 sync)
         |
         v  loadBookManifest(url)  or  <casebound-book src="...">
-Any static website (zero pdf.js shipped to production visitors)
+Any static website (no pdf.js shipped to production visitors)
 ```
 
 ### Why Pre-Render WebPs Instead of Streaming Raw PDFs
@@ -236,8 +236,8 @@ Full-book manifests stay under `1 KB` by using zero-padded URL templates:
   },
   "pages": {
     "mode": "full",
-    "pageWidthPx": 820,
-    "hiResWidthPx": 1440,
+    "pageWidthPx": 740,
+    "hiResWidthPx": 1200,
     "redactedStyle": "editorial-card",
     "foreEdgeMarkers": false,
     "pageUrlTemplate": "pages/p{page:3}.webp",

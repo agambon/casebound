@@ -2,7 +2,7 @@
 
 **A framework-agnostic 3D interactive book component built with vanilla Three.js and TypeScript.**
 
-Real print and binding math, physically curved open spreads, full-book and gated-range preview modes, progressive 3D reading zoom, and light/dark UI polarity with zero framework lock-in.
+Real print and binding math, physically curved open spreads, full-book and gated-range preview modes, progressive 3D reading zoom, and light and dark themes.
 
 **[Live Interactive Playground](https://agambon.github.io/casebound/)** | [Quick Start](#quick-start) | [Configuration Reference](#configuration-reference) | [Architecture](docs/ARCHITECTURE.md)
 
@@ -22,17 +22,17 @@ Real print and binding math, physically curved open spreads, full-book and gated
 
 ## Why Casebound
 
-- **Real print and binding math.** Pass trim dimensions (`widthMm`, `heightMm`), `pageCount`, paper stock caliper, and binding construction (`casebound`, `paperback`, `layflat`, `saddle-stitch`), or override with an exact press `spineMm`. Cover overhang, board thickness, rounded vs. flat spines, cloth headbands, and gutter arch all derive from physical millimeters (`1 world unit = 100 mm`).
+- **Real print and binding math.** Pass trim dimensions (`widthMm`, `heightMm`), `pageCount`, paper thickness (caliper), and binding construction (`casebound`, `paperback`, `layflat`, `saddle-stitch`), or override with an exact press `spineMm`. Cover overhang, board thickness, rounded vs. flat spines, cloth headbands, and gutter arch all derive from physical millimeters (`1 world unit = 100 mm`).
 - **Curved spreads and wave page turns.** Open pages rest on two continuous arched paper-block halves whose heights shift continuously as you read (`progress` from `0` to `1`). Multi-page jumps turn exact individual sheets up to 6 leaves and switch to a capped riffle wave across up to 34 leaves for larger jumps.
-- **Full-book and gated-range previews.** Expose every page (`mode: 'full'`) or preview curated spans (`mode: 'ranges'`) while keeping the full physical spine width intact. Omitted gaps render as archival interleaf cards, ghosted layouts, redacted bars, or skipped jumps, paired with subtle fore-edge ticks on the 3D paper block.
-- **Live 3D reading zoom.** Clicking zoom or double-clicking an open spread elevates the live WebGL canvas into a full-viewport reading spotlight (smooth FLIP glide, `1x` to `3.2x` magnification + drag pan, zero flat modal swap) and crossfades a higher-resolution page tier (`hiResPageUrlTemplate` or `renderPage`) on demand.
-- **Zero-framework integration and clean subpath exports.** Drop in `<casebound-book>` from HTML, call `createBook()` in React/Vue/Svelte/Astro/vanilla JS, load static CSS (`casebound/styles.css`) under strict CSP, or mount headless with your own UI. Core never imports `pdfjs-dist`.
+- **Full-book and gated-range previews.** Expose every page (`mode: 'full'`) or preview curated spans (`mode: 'ranges'`) while keeping the full physical spine width intact. Omitted spans render as editorial placeholder cards, ghosted layouts, redacted bars, or skipped jumps, paired with subtle fore-edge ticks on the 3D paper block.
+- **Live 3D reading zoom.** Clicking zoom or double-clicking an open spread lifts the live WebGL book out of its inline slot into a full-viewport reading spotlight, scaling smoothly from its inline position with `1x` to `3.2x` magnification, drag panning, and on-demand high-resolution page textures (`hiResPageUrlTemplate` or `renderPage`).
+- **Framework-agnostic with clean subpath exports.** Drop in `<casebound-book>` from HTML, call `createBook()` in React, Vue, Svelte, Astro, or vanilla JS, load static CSS (`casebound/styles.css`) under strict CSP, or mount headless with your own controls. Core depends only on `three` and never pulls in `pdfjs-dist`.
 
 ---
 
 ## Quick Start
 
-Choose the integration path that fits your site. Paths 1 and 2 require zero Python and zero PDF dependencies.
+Choose the integration path that fits your site. Paths 1 and 2 work with ordinary cover and page images and need no build pipeline or PDF library.
 
 ### Path 1: Drop-in `<casebound-book>` Web Component (HTML)
 
@@ -69,8 +69,6 @@ Choose the integration path that fits your site. Paths 1 and 2 require zero Pyth
 ></casebound-book>
 ```
 
-*Pin explicit versions in CDN embeds and bump them deliberately when upgrading. Cover and page images load with `crossOrigin = "anonymous"` for WebGL textures, so cross-origin image hosts must send `Access-Control-Allow-Origin` for your site (see [CORS setup](docs/PUBLISHING_PIPELINE.md#6-cors-for-public-buckets)).*
-
 Listen for state changes or load failures using standard DOM events:
 
 ```js
@@ -91,9 +89,7 @@ npm install casebound three
 npm install -D @types/three
 ```
 
-*SSR note: importing `casebound` is safe in Node.js and server-rendered frameworks (Next.js, SvelteKit, Nuxt, Astro); call `createBook()` only in the browser once the mount element exists. Cross-origin cover and page images require `Access-Control-Allow-Origin` headers for WebGL texture upload.*
-
-**Using plain cover and page images (no build pipeline required):**
+**Using plain cover and page images:**
 
 ```ts
 import { createBook } from 'casebound';
@@ -143,18 +139,6 @@ const { config } = await loadBookManifest('/books/treasure-island/manifest.json'
 const book = createBook(document.getElementById('book')!, config);
 ```
 
-**Strict CSP (no runtime `<style>` injection):**
-
-```ts
-import 'casebound/styles.css';
-import { createBook } from 'casebound';
-
-const book = createBook(el, {
-  ...config,
-  ui: { skipStyleInjection: true },
-});
-```
-
 **Headless mode (bring your own controls):**
 
 ```ts
@@ -167,7 +151,7 @@ const book = createBook(el, {
 
 ### Path 3: Optional Live PDF Streaming (`casebound/pdf`)
 
-If you want users to preview a local or range-served PDF directly in the browser without pre-rendering static images, install the optional `pdfjs-dist` peer (`>=6.0.0`) and import from `casebound/pdf`:
+To preview a local or range-served PDF directly in the browser without pre-rendering static images, install the optional `pdfjs-dist` peer (`>=6.0.0`) and import from `casebound/pdf`:
 
 ```bash
 npm install pdfjs-dist
@@ -208,7 +192,7 @@ Large PDFs stream on demand via `File.slice()` (for local `File`/`Blob` objects)
 
 ### Path 4: Optional Static WebP Pipeline (for Production Sites)
 
-For public websites and product pages, pre-rendering a print PDF into static two-tier WebP images + `manifest.json` eliminates `pdfjs-dist` from the browser entirely (saving `~136 kB` gzipped parser JS plus `~1.27 MB` worker script) and gives instant page loads over any CDN.
+For public websites and product pages, pre-rendering a print PDF into static two-tier WebP images and `manifest.json` keeps `pdfjs-dist` out of the browser (saving `~136 kB` gzipped parser JS plus `~1.27 MB` worker script) and gives instant page loads over any CDN.
 
 The optional Python helpers in `scripts/` handle bleed cropping, two-tier WebP export (default `900 px` inline + `1600 px` reading zoom), manifest generation, and S3-compatible upload:
 
@@ -226,18 +210,18 @@ Measured from the production ESM build (`npm run build:lib`, decimal kB reported
 
 | Import Path | Purpose | Raw | Gzip |
 |---|---|---|---|
-| `casebound` | Core library (`createBook`, `BookScene`, `loadBookManifest`, `resolveBookDimensions`, `createRangeResolver`, `CaseboundBookElement`) | 163.4 kB | 41.7 kB |
+| `casebound` | Core library (`createBook`, `BookScene`, `loadBookManifest`, `resolveBookDimensions`, `createRangeResolver`, `CaseboundBookElement`) | 165.4 kB | 42.9 kB |
 | `casebound/element` | Side-effect entry that auto-registers `<casebound-book>` (shares core chunk) | +0.2 kB | +0.2 kB |
 | `casebound/pdf` | Optional `createPdfPageSource()` helper (dynamically imports `pdfjs-dist`) | 7.6 kB | 2.8 kB |
 | `casebound/styles.css` | Standalone widget stylesheet for strict-CSP sites (`skipStyleInjection: true`) | 18.3 kB | 3.8 kB |
 
-*Note: `casebound` includes the inline widget CSS by default so single-import consumers need zero CSS loader configuration. It contains zero references to `pdfjs-dist`.*
+`casebound` bundles the widget CSS inline by default so single-import setups work without extra stylesheet configuration, and never imports `pdfjs-dist`.
 
 ---
 
 ## Configuration Reference
 
-### Print Bindings & Paper Caliper Presets
+### Print Bindings & Paper Thickness Presets
 
 | `print.binding` | Board Thickness | Overhang (X / Y) | Gutter Arch | Headbands | Default Spine | Default Paper |
 |---|---|---|---|---|---|---|
@@ -246,7 +230,7 @@ Measured from the production ESM build (`npm run build:lib`, decimal kB reported
 | `layflat` | `2.8 mm` | `2.5 / 2.5 mm` | `0.04` | `true` | `flat` | `board-350` |
 | `saddle-stitch` | `0.28 mm` | `0.0 / 0.0 mm` | `0.14` | `false` | `rounded` | `coated-130` |
 
-| `print.paper` | Single-Leaf Caliper | Stock Description | PPI |
+| `print.paper` | Leaf Thickness (Caliper) | Stock Description | Pages / in |
 |---|---|---|---|
 | `coated-115` | `0.104 mm` | 115 gsm matte coated | 488 |
 | `coated-130` | `0.116 mm` | 130 gsm silk coated | 438 |
@@ -256,7 +240,7 @@ Measured from the production ESM build (`npm run build:lib`, decimal kB reported
 | `cream-90` | `0.124 mm` | 90 gsm cream book wove | 410 |
 | `board-350` | `0.440 mm` | 350 gsm layflat board | 115 |
 
-Spine width defaults to `clamp(leafCount * paperCaliperMm + spineAllowanceMm, 1.0, 110.0) + boardThicknessMm * 2`, where `spineAllowanceMm` is an internal per-binding allowance (`1.1 mm` casebound, `0.35 mm` paperback, `1.4 mm` layflat, `0.1 mm` saddle-stitch) and saddle-stitch spines cap at `9.5 mm`. Pass `print.spineMm` to lock the exterior spine to an exact press specification.
+Spine width is derived automatically from `pageCount`, paper thickness, binding allowances, and board thickness (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#2-physical-print-and-spine-math) for the exact formula). Pass `print.spineMm` to lock the exterior spine to a printer template measurement.
 
 ### `<casebound-book>` HTML Attributes
 
@@ -286,7 +270,7 @@ All attributes work standalone (for cover-only previews) or as overrides on `src
 | `loading` | `lazy` \| `eager` | `ui.lazy` (defers WebGL boot until near viewport via `IntersectionObserver`) |
 | `skip-style-injection` | boolean attribute | `ui.skipStyleInjection = true` |
 
-You can also pass a full `BookConfig` declaratively inside a `<script type="application/json">` child or imperatively via `element.config = config` (if assigning from a separate script before the module loads, `await customElements.whenDefined('casebound-book')` is supported and pre-upgrade assignments are automatically preserved).
+You can also pass a full `BookConfig` declaratively inside a `<script type="application/json">` child or imperatively via `element.config = config` (if assigning from a separate script before the module loads, `await customElements.whenDefined('casebound-book')` is supported and pre-upgrade assignments are preserved automatically).
 
 ### `BookController` API & Keyboard Shortcuts
 
@@ -311,7 +295,15 @@ Set `theme: { mode: 'dark' }` (or `theme="dark"` on `<casebound-book>`) to switc
 
 Custom tokens can be overridden via `theme` properties (`accentColor`, `uiSurface`, `uiSurfaceCard`, `uiText`, `uiMuted`, `uiBorder`, `displayFont`, `serifFont`, `uiFont`), which apply to both the inline stage and the floating zoom portal. Default CSS variables (`--cb-accent`, `--cb-surface`, `--cb-surface-card`, `--cb-text`, `--cb-muted`, `--cb-border`) are declared inside zero-specificity `:where(.cb-root, .cb-zoom-portal)` blocks, so host stylesheets can override them directly on `.cb-root, .cb-zoom-portal`.
 
-*Multi-instance note: each live 3D book allocates one WebGL context. On catalog grids with multiple books, set `loading="lazy"` on `<casebound-book>` (or `ui: { lazy: true }` in `createBook()`) so off-screen books display their static cover poster until scrolled near the viewport.*
+---
+
+## Production Notes
+
+- **Cross-origin images (CORS):** Cover and page images load with `crossOrigin = "anonymous"` for WebGL texture upload. If images are hosted on another domain or bucket, send `Access-Control-Allow-Origin` for your site origin (see [CORS setup](docs/PUBLISHING_PIPELINE.md#cors-policy-required-for-cross-origin-webgl-textures)).
+- **Server-side rendering (SSR):** Importing `casebound` is safe in Node.js and SSR frameworks (Next.js, SvelteKit, Nuxt, Astro). Call `createBook()` in the browser once the mount element exists.
+- **Strict Content Security Policy (CSP):** To avoid runtime `<style>` tag injection under `style-src 'self'`, load `casebound/styles.css` statically and pass `ui: { skipStyleInjection: true }` (or `skip-style-injection` on `<casebound-book>`).
+- **Multiple books on one page:** Each live 3D book allocates one WebGL context. On catalog grids with multiple books, set `loading="lazy"` on `<casebound-book>` (or `ui: { lazy: true }` in `createBook()`) so off-screen books render their static cover poster until scrolled near the viewport.
+- **CDN embeds:** Pin explicit `casebound` and `three` versions in CDN script URLs and update them deliberately when upgrading.
 
 ---
 
@@ -336,7 +328,7 @@ npm run build         # Builds dist/ (library + .d.ts + CSS) and dist-demo/ (pla
 
 ## Documentation
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Scene graph, curved-sheet deformation math, leaf pool animation, LRU texture cache, and reading-zoom portal design.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Module map, print math, curved-sheet deformation, recycled leaf pool, LRU texture cache, and reading-zoom portal design.
 - [docs/PUBLISHING_PIPELINE.md](docs/PUBLISHING_PIPELINE.md): Optional Python scripts to convert print PDFs into static two-tier WebP manifests and upload to S3/R2 storage.
 - [CHANGELOG.md](CHANGELOG.md): Release notes.
 - [CONTRIBUTING.md](CONTRIBUTING.md): Development workflow and pull request guidelines.
