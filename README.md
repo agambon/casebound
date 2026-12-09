@@ -4,7 +4,7 @@
 
 Real print and binding math, physically curved open spreads, full-book and gated-range preview modes, progressive 3D reading zoom, and light and dark themes.
 
-**[Live Interactive Playground](https://agambon.github.io/casebound/)** | [Quick Start](#quick-start) | [Configuration Reference](#configuration-reference) | [Architecture](docs/ARCHITECTURE.md)
+**[Live Interactive Playground](https://agambon.github.io/casebound/)** | [Case Study](https://alexandergambon.com/work/casebound) | [Quick Start](#quick-start) | [Configuration Reference](#configuration-reference) | [Architecture](docs/ARCHITECTURE.md)
 
 <a href="https://agambon.github.io/casebound/">
   <picture>
@@ -340,4 +340,4 @@ npm run build         # Builds dist/ (library + .d.ts + CSS) and dist-demo/ (pla
 
 ## License
 
-MIT License. Copyright (c) 2026 Fort Whimsy LLC. See [LICENSE](LICENSE).
+Built by [Alexander Gambon](https://alexandergambon.com). MIT License. Copyright (c) 2026 Fort Whimsy LLC. See [LICENSE](LICENSE).
